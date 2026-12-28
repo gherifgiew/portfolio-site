@@ -330,6 +330,8 @@
   .done-ico { font-size: 36px; }
   .msg-done h3 { margin: 8px 0 6px; font-size: 22px; }
   .msg-done p { color: var(--muted); font-size: 14.5px; }
+  .msg-done code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: rgba(126,224,193,.12); border: 1px solid rgba(126,224,193,.25); border-radius: 8px; padding: 1px 7px; color: var(--accent); overflow-wrap: anywhere; }
+  .msg-done .done-tip { font-size: 12.5px; margin-top: 12px; }
   .done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
   .msg-fallback { margin-top: 14px; padding: 16px; border: 1px solid rgba(255,184,107,.4); background: rgba(255,184,107,.07); border-radius: 14px; font-size: 14px; color: #e8dcc8; }
   .fb-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
@@ -583,7 +585,7 @@
   <section id="message">
     <p class="eyebrow">Message</p>
     <h2>发我一条需求</h2>
-    <p class="sub">不想加好友也行：把需求填在这里，我收到后会通过你留的联系方式回复。带 * 的是必填项。</p>
+    <p class="sub">不想加好友也行：把需求填在这里，自动接单系统会处理你的需求；能直接做的会给你交付物，拿不准的会通过你留的联系方式找你确认。带 * 的是必填项。</p>
     <form class="msg-form reveal" id="msg-form" novalidate>
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <div class="mf-grid">
@@ -607,16 +609,18 @@
         <button class="btn primary" type="submit" id="m-submit">发送留言 →</button>
         <span class="mf-status" id="m-status" role="status" aria-live="polite"></span>
       </div>
-      <p class="mf-privacy">你填的内容只用来回复这次咨询，不会公开。发完会有提示；如果发送失败，页面会帮你保留内容，可以复制后直接发我。</p>
+      <p class="mf-privacy">你填的内容会加密传输，只用来处理这次需求，不会公开在页面上。发完会给你一个订单编号和进度页；如果发送失败，页面会帮你保留内容，可以复制后直接发我。</p>
     </form>
     <div class="msg-done" id="msg-done" hidden>
       <div class="done-ico">✓</div>
-      <h3>收到啦，谢谢你的信任！</h3>
-      <p>留言已经发出。我通常会在 24 小时内通过你留的联系方式回复你；如果写得比较急，也可以直接加微信催我。</p>
+      <h3>需求单已送达，AI 接单中！</h3>
+      <p>订单编号：<code id="done-id"></code> —— 你的需求已经加密送达我的订单箱。点下面的进度页，可以看实时状态、接收交付物。</p>
       <div class="done-actions">
+        <a class="btn primary" id="m-track" href="#" hidden>查看进度 / 接收交付物 →</a>
         <button class="btn" type="button" id="m-copy">复制留言内容</button>
         <button class="btn" type="button" id="m-again">再留一条</button>
       </div>
+      <p class="done-tip">进度页地址是 <code>order.html?id=你的订单编号</code>，收藏好别丢；电脑恢复在线后会继续处理没做完的单。</p>
     </div>
     <div class="msg-fallback" id="msg-fallback" hidden>
       <p id="fb-text"></p>
