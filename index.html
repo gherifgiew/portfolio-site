@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>【你的名字】 · 作品集与接单主页</title>
-<meta name="description" content="设计、文案、自动化脚本接单主页：4K 动态壁纸、海报、电商主图、PPT 美化、小红书文案、Excel 自动化。先聊需求再报价，2 次修改，7 天售后。" />
+<title>爱摆烂的水豚 · 作品集与接单主页</title>
+<meta name="description" content="爱摆烂的水豚的接单主页：设计、文案、自动化脚本，4K 动态壁纸、海报、电商主图、PPT 美化、小红书文案、Excel 自动化。在线询价、看作品、直接留言，先聊需求再报价，2 次修改，7 天售后。" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -36,7 +36,7 @@
   a { color: inherit; text-decoration: none; }
   img { max-width: 100%; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 72px 0; }
+  section { padding: 72px 0; scroll-margin-top: 76px; }
   .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 10px; }
   h2 { font-size: clamp(24px, 3.2vw, 32px); margin: 0 0 24px; letter-spacing: .01em; }
   p { margin: 0 0 12px; }
@@ -47,10 +47,10 @@
   .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
   .brand { font-weight: 700; letter-spacing: .05em; white-space: nowrap; }
   .brand b { color: var(--accent); }
-  .nav-links { display: flex; gap: 26px; font-size: 14px; color: var(--muted); }
+  .nav-links { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
   .nav-links a:hover { color: var(--text); }
   .nav-cta { font-size: 14px; padding: 9px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; white-space: nowrap; }
-  @media (max-width: 820px) { .nav-links { display: none; } }
+  @media (max-width: 960px) { .nav-links { display: none; } }
 
   /* ---------- hero ---------- */
   .hero { padding: 84px 0 60px; display: grid; grid-template-columns: 1.12fr .88fr; gap: 44px; align-items: center; }
@@ -150,10 +150,137 @@
   footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 12.5px; }
   footer p { margin: 4px 0; }
 
+  /* ---------- 可交互：服务卡 / 作品 / 计算器 / 表单 ---------- */
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .svc li[data-id] { cursor: pointer; border-radius: 8px; padding: 8px 6px; margin: 0 -6px; transition: background .15s ease, color .15s ease; }
+  .svc li[data-id]:hover { background: rgba(126,224,193,.08); color: var(--accent); }
+  .svc li span { transition: transform .15s ease; }
+  .svc li[data-id]:hover span { transform: translateX(2px); }
+  .tap-hint { color: var(--muted); font-size: 12.5px; margin: 12px 0 0; }
+  .combo { position: relative; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .combo[data-id] { cursor: pointer; }
+  .combo[data-id]:hover { transform: translateY(-4px); border-color: rgba(126,224,193,.45); box-shadow: 0 14px 34px rgba(0,0,0,.32); }
+  .combo .more { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--accent); }
+  .work.zoomable { cursor: zoom-in; }
+  .zoom-ico { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: rgba(10,12,16,.62); border: 1px solid rgba(255,255,255,.18); font-size: 16px; color: #e8edf4; opacity: 0; transform: scale(.85); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+  .work.zoomable:hover .zoom-ico, .work.zoomable:focus-visible .zoom-ico { opacity: 1; transform: scale(1); }
+  .way, .step { transition: transform .18s ease, border-color .18s ease; }
+  .way:hover, .step:hover { transform: translateY(-3px); border-color: rgba(126,224,193,.4); }
+  .band .btn, .btn.primary { box-shadow: 0 8px 24px rgba(126,224,193,.14); }
+
+  body.noscroll { overflow: hidden; }
+  .overlay { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .overlay.open { display: flex; }
+  .overlay .scrim { position: absolute; inset: 0; background: rgba(5,8,12,.74); backdrop-filter: blur(4px); animation: fadeIn .2s ease both; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+  .modal-panel { position: relative; width: min(560px, 100%); max-height: min(86vh, 760px); overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 28px 26px 24px; box-shadow: 0 30px 80px rgba(0,0,0,.55); animation: popIn .24s ease both; }
+  .modal-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: rgba(14,17,22,.6); color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+  .modal-x:hover { color: var(--text); border-color: var(--accent); }
+  .sm-head { display: flex; gap: 14px; align-items: center; padding-right: 36px; }
+  .sm-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; background: rgba(126,224,193,.08); border: 1px solid var(--line); flex: none; }
+  .sm-cat { margin: 0; font-size: 12px; letter-spacing: .14em; color: var(--accent); }
+  .sm-head h3 { margin: 0; font-size: 21px; line-height: 1.35; }
+  .sm-desc { color: #c3ccd8; font-size: 14.5px; margin: 16px 0 14px; }
+  .sm-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; padding: 12px 16px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); }
+  .sm-price b { font-size: 26px; color: var(--accent-2); }
+  .sm-price span { color: var(--muted); font-size: 13px; }
+  .sm-price em { flex-basis: 100%; font-style: normal; color: var(--muted); font-size: 12px; }
+  .modal-panel h4 { margin: 18px 0 8px; font-size: 14px; color: var(--accent); letter-spacing: .06em; }
+  .sm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .sm-list li { font-size: 14px; padding-left: 20px; position: relative; color: #d6dee9; }
+  .sm-list li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-size: 12px; }
+  .sm-meta { display: inline-flex; gap: 8px; align-items: baseline; margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .sm-meta b { color: var(--text); font-weight: 600; }
+  .sm-tip { margin: 12px 0 0; padding: 10px 12px; border-left: 2px solid var(--accent-2); background: rgba(255,184,107,.06); border-radius: 0 10px 10px 0; color: var(--muted); font-size: 12.5px; }
+  .sm-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .sm-actions .btn { padding: 10px 18px; font-size: 14px; }
+
+  .lightbox { position: fixed; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center; background: rgba(5,8,12,.92); backdrop-filter: blur(6px); }
+  .lightbox.open { display: flex; animation: fadeIn .2s ease both; }
+  .lb-fig { margin: 0; max-width: 94vw; max-height: 94vh; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 56px; }
+  .lb-imgwrap { display: flex; align-items: center; justify-content: center; }
+  .lb-fig img { max-width: 86vw; max-height: 76vh; object-fit: contain; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 70px rgba(0,0,0,.6); animation: popIn .25s ease both; background: #0a0d12; }
+  .lb-fig figcaption { text-align: center; color: #e8edf4; font-size: 14px; }
+  .lb-fig figcaption b { font-weight: 600; }
+  .lb-fig figcaption span { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .lb-fig figcaption em { display: block; font-style: normal; color: var(--muted); font-size: 12px; margin-top: 4px; letter-spacing: .08em; }
+  .lb-btn { position: absolute; border: 1px solid rgba(255,255,255,.16); background: rgba(14,17,22,.72); color: var(--text); cursor: pointer; display: grid; place-items: center; border-radius: 50%; width: 44px; height: 44px; font-size: 18px; line-height: 1; transition: border-color .15s ease, background .15s ease; }
+  .lb-btn:hover { border-color: var(--accent); background: rgba(126,224,193,.14); }
+  .lb-close { top: 18px; right: 18px; }
+  .lb-prev { left: 14px; top: 50%; transform: translateY(-50%); font-size: 24px; }
+  .lb-next { right: 14px; top: 50%; transform: translateY(-50%); font-size: 24px; }
+  @media (max-width: 560px) { .lb-fig { padding: 0 6px; } .lb-fig img { max-width: 96vw; max-height: 72vh; } .lb-btn { width: 38px; height: 38px; } .lb-prev { left: 6px; } .lb-next { right: 6px; } }
+
+  .calc-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 18px; align-items: stretch; margin-top: 20px; }
+  .calc-card, .calc-result { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; }
+  .calc-result { background: linear-gradient(160deg, rgba(126,224,193,.09), rgba(255,184,107,.05) 70%, transparent), var(--panel); display: flex; flex-direction: column; }
+  .calc-result.flash { animation: flashCard .9s ease; }
+  @keyframes flashCard { 30% { box-shadow: 0 0 0 3px rgba(126,224,193,.55); } }
+  .calc-card label, .field { display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--muted); }
+  .calc-card select, .calc-card input[type=number], .field input, .field select, .field textarea { width: 100%; background: #0f141b; border: 1px solid var(--line); color: var(--text); border-radius: 12px; padding: 11px 13px; font: inherit; font-size: 15px; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
+  .calc-card select:focus, .calc-card input:focus, .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(126,224,193,.14); }
+  .field textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+  .q-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .qty { display: flex; align-items: stretch; }
+  .qty button { width: 40px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font-size: 18px; cursor: pointer; }
+  .qty button:first-child { border-radius: 12px 0 0 12px; }
+  .qty button:last-child { border-radius: 0 12px 12px 0; }
+  .qty button:hover { color: var(--accent); border-color: var(--accent); }
+  .qty input { border-radius: 0 !important; border-left: none !important; border-right: none !important; text-align: center; -moz-appearance: textfield; appearance: textfield; }
+  .qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .q-unitline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--muted); margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .q-unitline b { color: var(--accent-2); font-weight: 600; }
+  .cr-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; padding: 5px 0; color: var(--muted); }
+  .cr-row b { color: #dfe6ef; font-weight: 500; text-align: right; }
+  .cr-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .cr-total b { font-size: clamp(30px, 4.4vw, 40px); color: var(--accent-2); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .cr-total b.bump { animation: bump .28s ease; }
+  @keyframes bump { 40% { transform: scale(1.07); } }
+  .tier { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 10px 14px; border-radius: 12px; background: rgba(126,224,193,.1); border: 1px solid rgba(126,224,193,.35); }
+  .tier .tier-name { font-weight: 700; color: var(--accent); font-size: 15px; }
+  .tier .tier-range { font-size: 12.5px; color: var(--muted); }
+  .tier-perks { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 5px; }
+  .tier-perks li { font-size: 13px; color: #c3ccd8; padding-left: 18px; position: relative; }
+  .tier-perks li::before { content: "·"; position: absolute; left: 4px; color: var(--accent); font-weight: 800; }
+  .q-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .q-actions .btn { padding: 10px 18px; font-size: 14px; }
+  .calc-result .note { margin-top: 12px; font-size: 12px; }
+  @media (max-width: 820px) { .calc-grid { grid-template-columns: 1fr; } .q-row { grid-template-columns: 1fr; } }
+
+  .msg-form { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; margin-top: 20px; }
+  .mf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .field > span { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .field > span em { font-style: normal; font-size: 12px; color: var(--muted); }
+  .field input.invalid, .field textarea.invalid, .field select.invalid { border-color: #ff7b7b; box-shadow: 0 0 0 3px rgba(255,123,123,.12); }
+  .field input::placeholder, .field textarea::placeholder { color: #5e6a7c; }
+  .mf-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 18px; }
+  .mf-foot .btn[disabled] { opacity: .6; cursor: progress; transform: none; }
+  .mf-status { font-size: 13px; color: var(--muted); }
+  .mf-status.err { color: #ff9a9a; }
+  .mf-privacy { font-size: 12px; color: var(--muted); margin: 14px 0 0; }
+  .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+  .msg-done { background: var(--panel); border: 1px solid rgba(126,224,193,.4); border-radius: var(--radius); padding: 34px 24px; text-align: center; margin-top: 20px; animation: popIn .3s ease both; }
+  .done-ico { font-size: 36px; }
+  .msg-done h3 { margin: 8px 0 6px; font-size: 22px; }
+  .msg-done p { color: var(--muted); font-size: 14.5px; }
+  .done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+  .msg-fallback { margin-top: 14px; padding: 16px; border: 1px solid rgba(255,184,107,.4); background: rgba(255,184,107,.07); border-radius: 14px; font-size: 14px; color: #e8dcc8; }
+  .fb-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .fb-actions .btn { padding: 9px 16px; font-size: 13.5px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 700px) { .mf-grid { grid-template-columns: 1fr; } }
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 16px); z-index: 90; background: #1c2531; border: 1px solid var(--accent); color: var(--text); padding: 10px 18px; border-radius: 999px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; box-shadow: 0 12px 30px rgba(0,0,0,.4); max-width: 86vw; text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
   /* ---------- reveal ---------- */
-  .js .reveal { animation: rise .6s ease both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .js .reveal { animation: none; } html { scroll-behavior: auto; } }
+  .js .reveal { opacity: 0; translate: 0 18px; transition: opacity .6s ease, translate .6s ease; }
+  .js .reveal.in { opacity: 1; translate: 0 0; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; translate: none; transition: none; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
 </style>
 </head>
 <body>
@@ -163,9 +290,11 @@
     <div class="brand" data-profile="name">【你的名字】<b>.</b></div>
     <nav class="nav-links">
       <a href="#services">服务与报价</a>
+      <a href="#quote">算个价</a>
       <a href="#works">作品</a>
       <a href="#process">流程</a>
       <a href="#faq">常见问题</a>
+      <a href="#message">留言</a>
       <a href="#contact">联系</a>
     </nav>
     <a class="nav-cta" href="#contact">找我聊需求 →</a>
@@ -181,6 +310,7 @@
       <p class="lead">我是 <span data-profile="name">【你的名字】</span>。做 4K 动态壁纸、海报、封面、电商主图，写小红书文案和短视频脚本，也能把重复的表格和数据处理写成自动化脚本。</p>
       <div class="hero-actions">
         <a class="btn primary" href="#services">看看能做什么 ↓</a>
+        <a class="btn" href="#quote">🧮 在线询价</a>
         <a class="btn" href="#contact">微信 / 闲鱼联系</a>
       </div>
       <p class="note">* 本页作品为个人练习与示例，客户案例和真实评价在交付后陆续补充。</p>
@@ -207,11 +337,11 @@
         <h3>设计</h3>
         <div class="tag">看着舒服，也要能卖货</div>
         <ul>
-          <li>海报 / 封面 / 主图 <span>¥150 起</span></li>
-          <li>电商详情页 / 上新包 <span>¥500 起</span></li>
-          <li>PPT 美化 <span>¥300 起</span></li>
-          <li>4K 动态 / 静态壁纸 <span>¥99 起</span></li>
-          <li>品牌视觉小套餐 <span>¥800 起</span></li>
+          <li data-id="poster"><span>海报 / 封面 / 主图</span> <span>¥150 起</span></li>
+          <li data-id="detail"><span>电商详情页 / 上新包</span> <span>¥500 起</span></li>
+          <li data-id="ppt"><span>PPT 美化</span> <span>¥300 起</span></li>
+          <li data-id="wallpaper"><span>4K 动态 / 静态壁纸</span> <span>¥99 起</span></li>
+          <li data-id="brandkit"><span>品牌视觉小套餐</span> <span>¥800 起</span></li>
         </ul>
         <div class="from">交付：成品 + 按档位含源文件，<b>2 次修改</b></div>
       </div>
@@ -220,11 +350,11 @@
         <h3>代码</h3>
         <div class="tag">把重复劳动交给脚本</div>
         <ul>
-          <li>Excel 批处理 / 自动化 <span>¥500 起</span></li>
-          <li>合规数据采集 / 看板 <span>¥1,000 起</span></li>
-          <li>单页官网 / 落地页 <span>¥800 起</span></li>
-          <li>AI 工作流 / 小工具 <span>¥3,000 起</span></li>
-          <li>代码讲解 / 课程辅导 <span>¥500 起</span></li>
+          <li data-id="excel"><span>Excel 批处理 / 自动化</span> <span>¥500 起</span></li>
+          <li data-id="dashboard"><span>合规数据采集 / 看板</span> <span>¥1,000 起</span></li>
+          <li data-id="landing"><span>单页官网 / 落地页</span> <span>¥800 起</span></li>
+          <li data-id="aiworkflow"><span>AI 工作流 / 小工具</span> <span>¥3,000 起</span></li>
+          <li data-id="tutoring"><span>代码讲解 / 课程辅导</span> <span>¥500 起</span></li>
         </ul>
         <div class="from">交付：可运行代码 + README + <b>1 周修复</b></div>
       </div>
@@ -233,23 +363,66 @@
         <h3>文案</h3>
         <div class="tag">把话说到人心里去</div>
         <ul>
-          <li>小红书 / 抖音文案 <span>¥100 起</span></li>
-          <li>短视频脚本 <span>¥300 起</span></li>
-          <li>公众号推文 <span>¥300 起</span></li>
-          <li>商品详情页文案 <span>¥300 起</span></li>
-          <li>简历 / 自我介绍改写 <span>¥99 起</span></li>
+          <li data-id="social"><span>小红书 / 抖音文案</span> <span>¥100 起</span></li>
+          <li data-id="shortvideo"><span>短视频脚本</span> <span>¥300 起</span></li>
+          <li data-id="wechat"><span>公众号推文</span> <span>¥300 起</span></li>
+          <li data-id="detailcopy"><span>商品详情页文案</span> <span>¥300 起</span></li>
+          <li data-id="resume"><span>简历 / 自我介绍改写</span> <span>¥99 起</span></li>
         </ul>
         <div class="from">交付：标题 + 正文 + 标签 + <b>2 次修改</b></div>
       </div>
     </div>
 
     <div class="combos" style="margin-top:26px">
-      <div class="combo reveal"><b>本地小店开业包</b><p>Logo + 门头/菜单 + 朋友圈文案 3 条 + 宣传落地页</p><div class="price">¥2,999</div></div>
-      <div class="combo reveal"><b>电商上新包</b><p>主图 5 张 + 详情页 + 短视频脚本 2 条</p><div class="price">¥1,299</div></div>
-      <div class="combo reveal"><b>自媒体起号包</b><p>头像 + 简介 + 封面 3 张 + 文案 10 篇 + 脚本 3 条</p><div class="price">¥1,999</div></div>
-      <div class="combo reveal"><b>办公提效包</b><p>Excel 自动化脚本 + 报表模板 + 1 次培训</p><div class="price">¥1,999</div></div>
+      <div class="combo reveal" data-id="shopopen"><b>本地小店开业包</b><p>Logo + 门头/菜单 + 朋友圈文案 3 条 + 宣传落地页</p><div class="price">¥2,999</div><span class="more">点开看包含什么 →</span></div>
+      <div class="combo reveal" data-id="newarrival"><b>电商上新包</b><p>主图 5 张 + 详情页 + 短视频脚本 2 条</p><div class="price">¥1,299</div><span class="more">点开看包含什么 →</span></div>
+      <div class="combo reveal" data-id="mediaboot"><b>自媒体起号包</b><p>头像 + 简介 + 封面 3 张 + 文案 10 篇 + 脚本 3 条</p><div class="price">¥1,999</div><span class="more">点开看包含什么 →</span></div>
+      <div class="combo reveal" data-id="officepack"><b>办公提效包</b><p>Excel 自动化脚本 + 报表模板 + 1 次培训</p><div class="price">¥1,999</div><span class="more">点开看包含什么 →</span></div>
     </div>
+    <p class="tap-hint">👆 点服务名看具体包含什么；点组合包也能看详情、带入计算器。</p>
     <p class="note">价格按本地行情可 ±30% 调整；加急 24 小时 +30%，48 小时 +15%。报价单不含税，商用素材费另计。</p>
+  </section>
+
+  <section id="quote">
+    <p class="eyebrow">Estimate</p>
+    <h2>在线算个价</h2>
+    <p class="sub">选服务、填数量，先看个大概。最终报价按你的具体需求确认。</p>
+    <div class="calc-grid">
+      <div class="calc-card reveal">
+        <label>要做哪一项？
+          <select id="q-service" aria-label="选择服务"></select>
+        </label>
+        <div class="q-row">
+          <label>数量
+            <div class="qty">
+              <button type="button" id="q-minus" aria-label="减少数量">−</button>
+              <input type="number" id="q-qty" value="1" min="1" max="99" inputmode="numeric" aria-label="数量" />
+              <button type="button" id="q-plus" aria-label="增加数量">+</button>
+            </div>
+          </label>
+          <label>要不要加急？
+            <select id="q-rush" aria-label="加急选项">
+              <option value="0">不急，按正常排期</option>
+              <option value="0.15">48 小时加急（+15%）</option>
+              <option value="0.3">24 小时加急（+30%）</option>
+            </select>
+          </label>
+        </div>
+        <div class="q-unitline"><span id="q-unitprice">单价 <b>¥150 / 张 起</b></span><span id="q-days">参考周期：—</span></div>
+      </div>
+      <div class="calc-result reveal">
+        <div class="cr-row"><span id="q-name">—</span><b id="q-formula">—</b></div>
+        <div class="cr-row"><span>加急费</span><b id="q-rushfee">¥0</b></div>
+        <div class="cr-total"><span>参考总价</span><b id="q-total">¥0</b></div>
+        <div class="tier"><div><div class="tier-name" id="q-tier-name">—</div><div class="tier-range" id="q-tier-range">—</div></div></div>
+        <ul class="tier-perks" id="q-perks"></ul>
+        <div class="q-actions">
+          <button class="btn primary" type="button" id="q-to-msg">带着这份估价去留言</button>
+          <button class="btn" type="button" id="q-copy">复制估价</button>
+        </div>
+        <p class="note">* 按起价估算，仅作预算参考。页数、素材、授权、改稿次数等会影响最终报价；报价单不含税，商用素材费另计。</p>
+      </div>
+    </div>
   </section>
 
   <section id="works">
@@ -324,6 +497,53 @@
     </div>
   </section>
 
+  <section id="message">
+    <p class="eyebrow">Message</p>
+    <h2>发我一条需求</h2>
+    <p class="sub">不想加好友也行：把需求填在这里，我收到后会通过你留的联系方式回复。带 * 的是必填项。</p>
+    <form class="msg-form reveal" id="msg-form" novalidate>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="mf-grid">
+        <label class="field"><span>怎么称呼你？*</span><input id="m-name" name="name" type="text" maxlength="40" placeholder="昵称或称呼都行" autocomplete="name" /></label>
+        <label class="field"><span>怎么联系你？*</span><input id="m-contact" name="contact" type="text" maxlength="80" placeholder="微信号 / 邮箱 / 手机号，留一个常用的" /></label>
+        <label class="field"><span>想聊哪一块？</span><select id="m-service" name="service"></select></label>
+        <label class="field"><span>预算大概多少？</span>
+          <select id="m-budget" name="budget">
+            <option value="">还没定，想先问问</option>
+            <option value="500以内">500 元以内</option>
+            <option value="500-2000">500 – 2,000 元</option>
+            <option value="2000-5000">2,000 – 5,000 元</option>
+            <option value="5000以上">5,000 元以上</option>
+          </select>
+        </label>
+      </div>
+      <label class="field"><span>说说你的需求 * <em id="m-count">0 / 1000</em></span>
+        <textarea id="m-desc" name="desc" maxlength="1000" placeholder="做什么、给谁看、想什么时候要、有没有参考……随便写，越具体越好。"></textarea>
+      </label>
+      <div class="mf-foot">
+        <button class="btn primary" type="submit" id="m-submit">发送留言 →</button>
+        <span class="mf-status" id="m-status" role="status" aria-live="polite"></span>
+      </div>
+      <p class="mf-privacy">你填的内容只用来回复这次咨询，不会公开。发完会有提示；如果发送失败，页面会帮你保留内容，可以复制后直接发我。</p>
+    </form>
+    <div class="msg-done" id="msg-done" hidden>
+      <div class="done-ico">✓</div>
+      <h3>收到啦，谢谢你的信任！</h3>
+      <p>留言已经发出。我通常会在 24 小时内通过你留的联系方式回复你；如果写得比较急，也可以直接加微信催我。</p>
+      <div class="done-actions">
+        <button class="btn" type="button" id="m-copy">复制留言内容</button>
+        <button class="btn" type="button" id="m-again">再留一条</button>
+      </div>
+    </div>
+    <div class="msg-fallback" id="msg-fallback" hidden>
+      <p id="fb-text"></p>
+      <div class="fb-actions">
+        <button class="btn" type="button" id="fb-copy">复制留言内容</button>
+        <a class="btn primary" id="fb-mail" href="#" hidden>用邮件发送</a>
+      </div>
+    </div>
+  </section>
+
   <section id="contact" class="contact">
     <p class="eyebrow" style="text-align:center">Contact</p>
     <h2>有想法？直接找我。</h2>
@@ -362,7 +582,44 @@
   </div>
 </footer>
 
+<div class="overlay" id="svc-modal" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="svc-modal-title" tabindex="-1">
+    <button class="modal-x" type="button" data-close aria-label="关闭详情">×</button>
+    <div class="sm-head">
+      <div class="sm-icon" id="sm-icon" aria-hidden="true">🧩</div>
+      <div>
+        <p class="sm-cat" id="sm-cat">服务</p>
+        <h3 id="svc-modal-title">服务详情</h3>
+      </div>
+    </div>
+    <p class="sm-desc" id="sm-desc"></p>
+    <div class="sm-price"><b id="sm-price">¥0</b><span id="sm-unit">/ 份 起</span><em>起价 · 最终按需求报价</em></div>
+    <h4>交付包含</h4>
+    <ul class="sm-list" id="sm-list"></ul>
+    <div class="sm-meta">参考工期：<b id="sm-days">按约定</b></div>
+    <p class="sm-tip" id="sm-tip"></p>
+    <div class="sm-actions">
+      <button class="btn primary" type="button" id="sm-quote">用这个服务估个价 →</button>
+      <button class="btn" type="button" id="sm-msg">直接留言</button>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="作品大图">
+  <figure class="lb-fig">
+    <div class="lb-imgwrap"><img id="lb-img" alt="" /></div>
+    <figcaption><b id="lb-title"></b><span id="lb-sub"></span><em id="lb-count"></em></figcaption>
+  </figure>
+  <button class="lb-btn lb-close" type="button" id="lb-close" aria-label="关闭大图">×</button>
+  <button class="lb-btn lb-prev" type="button" id="lb-prev" aria-label="上一张">‹</button>
+  <button class="lb-btn lb-next" type="button" id="lb-next" aria-label="下一张">›</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script src="profile.js"></script>
+<script src="catalog.js"></script>
 <script>
   (function () {
     var P = window.PROFILE || {};
@@ -415,5 +672,6 @@
     }
   })();
 </script>
+<script src="interact.js"></script>
 </body>
 </html>
