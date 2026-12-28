@@ -514,7 +514,7 @@
             var env = { v: 1, id: order.id, k: bufToB64(r[1]), iv: bufToB64(iv), ct: bufToB64(r[0]) };
             var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
             var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
-            return fetch(String(box.ntfy || 'https://ntfy.sh').replace(/\/+$/, '') + '/' + encodeURIComponent(box.topic), {
+            return fetch(String(box.ntfy || 'https://ntfy.envs.net').replace(/\/+$/, '') + '/' + encodeURIComponent(box.topic), {
               method: 'POST', body: JSON.stringify(env), signal: ctrl ? ctrl.signal : undefined
             }).then(function (res) {
               if (tm) clearTimeout(tm);
