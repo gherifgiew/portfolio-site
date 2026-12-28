@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>订单进度 · 作品集与接单主页</title>
+<style>
+  :root {
+    --bg: #0e1116; --panel: #161b23; --panel-2: #1b222c; --line: #2a3342; --text: #e8edf4; --muted: #8d99ab;
+    --accent: #7ee0c1; --accent-2: #ffb86b; --accent-ink: #0b1a15; --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: radial-gradient(1200px 600px at 80% -10%, rgba(126,224,193,.08), transparent 60%), var(--bg); color: var(--text); font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.7; min-height: 100vh; }
+  a { color: inherit; text-decoration: none; }
+  header { border-bottom: 1px solid var(--line); background: rgba(14,17,22,.74); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 5; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-weight: 800; letter-spacing: .01em; }
+  .brand b { color: var(--accent); }
+  .back { font-size: 14px; color: var(--muted); padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; transition: .2s; }
+  .back:hover { color: var(--text); border-color: var(--accent); }
+  main { max-width: 760px; margin: 0 auto; padding: 54px 24px 80px; }
+  .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 8px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 8px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
+  .card { background: linear-gradient(180deg, var(--panel), rgba(22,27,35,.72)); border: 1px solid var(--line); border-radius: 22px; padding: 26px 26px 20px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .pill.queued { color: var(--accent-2); border-color: rgba(255,184,107,.35); background: rgba(255,184,107,.08); }
+  .pill.queued::before { animation: blink 1.4s ease-in-out infinite; }
+  .pill.working { color: var(--accent); border-color: rgba(126,224,193,.4); background: rgba(126,224,193,.08); }
+  .pill.working::before { animation: blink 1s ease-in-out infinite; }
+  .pill.delivered { color: #9af0c9; border-color: rgba(126,224,193,.55); background: rgba(126,224,193,.14); }
+  .pill.need { color: var(--accent-2); border-color: rgba(255,184,107,.5); background: rgba(255,184,107,.1); }
+  .pill.declined { color: #ff9a9a; border-color: rgba(255,154,154,.4); background: rgba(255,154,154,.08); }
+  @keyframes blink { 50% { opacity: .35; } }
+  .oid { font-size: 12.5px; color: var(--muted); }
+  .oid code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--accent); background: rgba(126,224,193,.08); border: 1px solid rgba(126,224,193,.2); border-radius: 8px; padding: 2px 8px; }
+  .card h2 { margin: 0 0 10px; font-size: 22px; line-height: 1.35; }
+  .msg { margin: 0; color: #c7d1df; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .meta { margin-top: 14px; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .files-wrap { margin-top: 22px; border-top: 1px dashed var(--line); padding-top: 18px; }
+  .files-wrap h3 { margin: 0 0 12px; font-size: 16px; }
+  .file { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.025); margin-bottom: 10px; transition: border-color .2s, transform .2s; }
+  .file:hover { border-color: rgba(126,224,193,.5); transform: translateX(2px); }
+  .file .ico { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: rgba(126,224,193,.1); }
+  .file .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .file .nm { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
+  .file .ds { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+  .file .dl { flex: none; padding: 8px 15px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; }
+  .poll-note { margin: 18px 0 0; padding-top: 14px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 12.5px; display: flex; gap: 8px; align-items: flex-start; }
+  .hint { margin-top: 22px; color: var(--muted); font-size: 13px; }
+  .hint a { color: var(--accent); font-weight: 700; }
+  .err { color: #ff9a9a; }
+  @media (max-width: 520px) { .card { padding: 20px 18px 16px; } .file .dl { padding: 7px 12px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">爱摆烂的<b>水豚</b></a>
+    <a class="back" href="index.html#message">← 回主页</a>
+  </div>
+</header>
+<main>
+  <p class="eyebrow">Order tracking</p>
+  <h1>订单进度</h1>
+  <p class="sub">需求单提交后，AI 会自动接单处理；这个页面会实时显示状态，交付后你可以在这里直接下载。</p>
+  <div class="card" id="card">
+    <div class="row">
+      <span class="pill" id="pill">读取中…</span>
+      <span class="oid">订单编号 <code id="oid">—</code></span>
+    </div>
+    <h2 id="title">正在读取你的订单…</h2>
+    <p class="msg" id="msg"></p>
+    <div class="meta" id="meta"></div>
+    <div class="files-wrap" id="files-wrap" hidden>
+      <h3>📦 交付物</h3>
+      <div id="files"></div>
+    </div>
+    <p class="poll-note" id="poll-note">本页每 5 秒自动刷新状态。关掉页面不影响处理，回来再看就行。</p>
+  </div>
+  <p class="hint">觉得这个流程不错？<a href="index.html#services">再看看其他服务 →</a>　·　想补充需求？回主页<a href="index.html#message">重新填一份</a>，或者直接加微信找我。</p>
+</main>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var q = new URLSearchParams(location.search);
+  var id = (q.get('id') || '').trim().toLowerCase();
+  var pill = $('#pill'), title = $('#title'), msg = $('#msg'), meta = $('#meta'), oid = $('#oid'),
+    filesWrap = $('#files-wrap'), filesEl = $('#files'), note = $('#poll-note');
+  var ST = {
+    queued:   { label: '已送达 · 等待接单', cls: 'queued' },
+    working:  { label: 'AI 处理中…', cls: 'working' },
+    delivered:{ label: '已交付 ✓', cls: 'delivered' },
+    need_info:{ label: '需要补充一点信息', cls: 'need' },
+    declined: { label: '这单暂时做不了', cls: 'declined' }
+  };
+  function setPill(key) { var s = ST[key] || ST.working; pill.textContent = s.label; pill.className = 'pill ' + s.cls; }
+  function fmtTime(iso) { try { return new Date(iso).toLocaleString('zh-CN', { hour12: false }); } catch (e) { return iso; } }
+  if (!/^[a-f0-9]{16,40}$/.test(id)) {
+    setPill('declined'); title.textContent = '订单编号无效'; msg.textContent = '请从提交成功页的按钮进入进度页——链接里要带 order.html?id=你的订单编号。';
+    note.textContent = ''; return;
+  }
+  oid.textContent = id;
+  var startAt = Date.now(), timer = null, stopped = false, secondTimer = null;
+  function tickElapsed() {
+    if (stopped) return;
+    var sec = Math.floor((Date.now() - startAt) / 1000);
+    var m = Math.floor(sec / 60), s = sec % 60;
+    var em = $('#elapsed');
+    if (em) em.textContent = '本页已等待 ' + (m ? m + ' 分 ' : '') + s + ' 秒';
+    secondTimer = setTimeout(tickElapsed, 1000);
+  }
+  function showFiles(list) {
+    filesEl.innerHTML = '';
+    if (!list || !list.length) { filesWrap.hidden = true; return; }
+    filesWrap.hidden = false;
+    list.forEach(function (f) {
+      var a = document.createElement('a');
+      a.className = 'file'; a.href = f.url; a.setAttribute('download', f.name || '');
+      var ico = document.createElement('span'); ico.className = 'ico'; ico.textContent = '📄';
+      var txt = document.createElement('span'); txt.className = 'txt';
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = f.name || '交付文件';
+      var ds = document.createElement('span'); ds.className = 'ds'; ds.textContent = f.desc || '';
+      txt.appendChild(nm); txt.appendChild(ds);
+      var dl = document.createElement('span'); dl.className = 'dl'; dl.textContent = '下载';
+      a.appendChild(ico); a.appendChild(txt); a.appendChild(dl);
+      filesEl.appendChild(a);
+    });
+  }
+  function renderQueued() {
+    setPill('queued');
+    title.textContent = '需求已进入队列，等待 AI 接单';
+    msg.textContent = '你的需求已经加密送达订单箱。接单是自动轮询触发的（通常几分钟内），收到后这里会立刻变成「处理中」。';
+    meta.innerHTML = '<span id="elapsed"></span>';
+    tickElapsed();
+    note.textContent = '本页每 5 秒自动刷新状态。关掉页面不影响处理，回来再看就行。';
+  }
+  function render(doc) {
+    var st = doc.status || 'working';
+    setPill(st);
+    title.textContent = doc.title || ST[st].label;
+    msg.textContent = doc.message || '';
+    meta.innerHTML = '';
+    var up = document.createElement('span'); up.textContent = '更新时间：' + fmtTime(doc.updated); meta.appendChild(up);
+    if (st === 'delivered' || st === 'working' || st === 'queued') { var el = document.createElement('span'); el.id = 'elapsed'; meta.appendChild(el); tickElapsed(); }
+    if (st === 'delivered') { showFiles(doc.files); }
+    if (st === 'delivered' || st === 'declined') { stopped = true; note.textContent = '这一单已经有结果啦。如果还有后续需求，回主页再填一条，或者直接加微信找我。'; return 'stop'; }
+    if (st === 'need_info') { stopped = true; note.textContent = '需要补充信息的话，可以直接加微信或发邮件找我（联系方式在主页底部）。补充完可以回主页重新填一份。'; return 'stop'; }
+    note.textContent = '正在处理中，本页每 5 秒自动刷新…关掉页面不影响处理。';
+    return 'continue';
+  }
+  function poll() {
+    if (stopped) return;
+    fetch('orders/' + id + '.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (r.status === 404) return null; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (doc) {
+        var more = 'continue';
+        if (doc) more = render(doc); else renderQueued();
+        if (more === 'continue') timer = setTimeout(poll, 5000);
+      })
+      .catch(function () { note.textContent = '网络好像有点慢，稍后自动重试…'; timer = setTimeout(poll, 8000); });
+  }
+  poll();
+})();
+</script>
+</body>
+</html>
