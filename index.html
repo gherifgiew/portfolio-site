@@ -53,24 +53,64 @@
   @media (max-width: 960px) { .nav-links { display: none; } }
 
   /* ---------- hero ---------- */
-  .hero { padding: 84px 0 60px; display: grid; grid-template-columns: 1.12fr .88fr; gap: 44px; align-items: center; }
+  .hero { position: relative; padding: 84px 0 60px; display: grid; grid-template-columns: 1.12fr .88fr; gap: 44px; align-items: center; }
+  .hero-glow { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .hero-glow::before, .hero-glow::after { content: ""; position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; }
+  .hero-glow::before { width: 460px; height: 460px; right: -90px; top: -90px; background: radial-gradient(circle, rgba(126,224,193,.55), transparent 68%); animation: orbA 16s ease-in-out infinite alternate; }
+  .hero-glow::after { width: 420px; height: 420px; left: -140px; bottom: -160px; background: radial-gradient(circle, rgba(255,184,107,.35), transparent 68%); animation: orbB 20s ease-in-out infinite alternate; }
+  @keyframes orbA { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-70px, 60px, 0) scale(1.18); } }
+  @keyframes orbB { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(90px, -60px, 0) scale(1.15); } }
+  .hero-copy, .hero-visual { position: relative; z-index: 1; }
   .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--accent); border: 1px solid rgba(126,224,193,.35); background: rgba(126,224,193,.07); padding: 5px 12px; border-radius: 999px; margin-bottom: 20px; }
   .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; box-shadow: 0 0 10px var(--accent); animation: pulse 2.2s infinite; }
   @keyframes pulse { 50% { opacity: .4; } }
-  h1 { font-size: clamp(36px, 5.2vw, 60px); line-height: 1.12; margin: 0 0 18px; letter-spacing: -.01em; }
+  h1 { font-size: clamp(32px, 5.2vw, 60px); line-height: 1.12; margin: 0 0 18px; letter-spacing: -.01em; }
   h1 em { font-style: normal; color: var(--accent); }
+  .h1-rotate { display: inline-flex; align-items: center; white-space: nowrap; }
+  .h1-caret { display: inline-block; flex: none; width: .085em; height: .86em; margin-left: .1em; border-radius: 2px; background: var(--accent); box-shadow: 0 0 14px rgba(126,224,193,.7); animation: caretBlink 1.05s steps(1) infinite; }
+  @keyframes caretBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
   .hero p.lead { color: var(--muted); font-size: 17px; max-width: 520px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 1px solid var(--line); background: var(--panel); transition: transform .15s ease, border-color .15s ease; cursor: pointer; color: var(--text); }
   .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
   .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  .hero .btn.primary { position: relative; overflow: hidden; }
+  .hero .btn.primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); transform: translateX(-130%); animation: btnSheen 4.6s ease-in-out infinite; }
+  .hero .btn.primary .arr { display: inline-block; animation: nudge 1.5s ease-in-out infinite; }
+  @keyframes btnSheen { 0%, 55% { transform: translateX(-130%); } 85%, 100% { transform: translateX(130%); } }
+  @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+  .hero-visual::before { content: ""; position: absolute; inset: -18px; z-index: 0; border-radius: 36px; background: conic-gradient(from 0deg, rgba(126,224,193,.35), rgba(255,184,107,.25), rgba(130,160,255,.3), rgba(126,224,193,.35)); filter: blur(34px); opacity: .45; animation: glowSpin 14s linear infinite; will-change: transform; }
+  @keyframes glowSpin { to { transform: rotate(360deg); } }
   .hero-card { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
-  .hero-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-  .hero-card .cap { position: absolute; left: 14px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(10,12,16,.68); font-size: 12px; color: #cfd8e3; backdrop-filter: blur(6px); }
+  .hero-card { z-index: 1; }
+  .hero-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #070b12; }
+  .hero-poster { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hero-card.live .hero-poster { display: none; }
+  .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+  .hero-card.live .hero-canvas { display: block; }
+  .hero-live { position: absolute; left: 14px; top: 14px; display: none; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: rgba(8,12,18,.6); border: 1px solid rgba(255,255,255,.14); font-size: 11.5px; letter-spacing: .06em; color: #e9f3ef; backdrop-filter: blur(8px); }
+  .hero-card.live .hero-live { display: inline-flex; }
+  .hero-live i { width: 7px; height: 7px; border-radius: 50%; background: #ff6b6b; box-shadow: 0 0 0 0 rgba(255,107,107,.6); animation: recPulse 1.6s ease-out infinite; }
+  @keyframes recPulse { 0% { box-shadow: 0 0 0 0 rgba(255,107,107,.55); } 100% { box-shadow: 0 0 0 9px rgba(255,107,107,0); } }
+  .hero-spec { position: absolute; right: 14px; top: 14px; padding: 5px 11px; border-radius: 999px; background: rgba(8,12,18,.5); font-size: 11px; color: #cfd8e3; letter-spacing: .02em; backdrop-filter: blur(8px); white-space: nowrap; }
+  .hero-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 46px 16px 14px; background: linear-gradient(to top, rgba(4,7,12,.88), rgba(4,7,12,.35) 60%, transparent); }
+  .hero-cap-main { min-width: 0; }
+  .hero-cap-main strong { display: block; font-size: 17px; letter-spacing: .02em; color: #f4f7f5; line-height: 1.3; }
+  .hero-cap-main span { display: block; font-size: 12.5px; color: #c3d0cc; line-height: 1.5; }
+  .hero-cap-main.swap { animation: capIn .5s ease both; }
+  @keyframes capIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-dots { display: flex; gap: 6px; flex: none; padding-bottom: 4px; }
+  .hero-dot { width: 7px; height: 7px; padding: 0; border-radius: 999px; border: 0; background: rgba(255,255,255,.35); cursor: pointer; transition: width .3s ease, background .3s ease; }
+  .hero-dot:hover { background: rgba(255,255,255,.7); }
+  .hero-dot.active { width: 22px; background: var(--accent); }
+  .hero-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 520px) { .hero-spec { display: none; } .hero-cap-main strong { font-size: 15px; } .hero-cap-main span { font-size: 12px; } }
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 52px; } }
 
   /* ---------- stats ---------- */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 26px 0; }
+  .stat { transition: transform .25s ease; }
+  .stat:hover { transform: translateY(-3px); }
   .stat b { display: block; font-size: 26px; color: var(--accent); letter-spacing: .01em; }
   .stat span { color: var(--muted); font-size: 13px; }
   @media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; } }
@@ -304,28 +344,45 @@
 <main class="wrap">
 
   <section class="hero">
-    <div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-copy">
       <span class="badge"><i></i> 可接单 · 设计 / 文案 / 自动化脚本</span>
-      <h1>把想法做成<br><em>能直接用的作品</em>。</h1>
+      <h1 aria-label="把想法做成能直接用的作品。">
+        <span class="h1-line">把想法做成</span><br>
+        <span class="h1-rotate"><em id="hero-rotor" aria-hidden="true">能直接用的作品。</em><span class="h1-caret" aria-hidden="true"></span></span>
+      </h1>
       <p class="lead">我是 <span data-profile="name">【你的名字】</span>。做 4K 动态壁纸、海报、封面、电商主图，写小红书文案和短视频脚本，也能把重复的表格和数据处理写成自动化脚本。</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#services">看看能做什么 ↓</a>
+        <a class="btn primary" href="#services">看看能做什么 <span class="arr" aria-hidden="true">↓</span></a>
         <a class="btn" href="#quote">🧮 在线询价</a>
         <a class="btn" href="#contact">微信 / 闲鱼联系</a>
       </div>
       <p class="note">* 本页作品为个人练习与示例，客户案例和真实评价在交付后陆续补充。</p>
     </div>
-    <div class="hero-card reveal">
-      <img src="assets/horizontal_cover.jpg" alt="4K 动态壁纸作品封面" />
-      <span class="cap">原创 4K 动态壁纸 · 3840×2160 · 30fps · 12s 循环</span>
+    <div class="hero-visual reveal">
+      <div class="hero-card" id="hero-card">
+        <div class="hero-stage" id="hero-stage">
+          <img class="hero-poster" src="assets/horizontal_cover.jpg" alt="4K 动态壁纸作品封面" />
+          <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+          <span class="hero-live"><i></i>LIVE · 动态预览</span>
+          <span class="hero-spec">3840×2160 · 30fps · 12s 循环</span>
+          <div class="hero-cap">
+            <div class="hero-cap-main" id="hero-cap-main">
+              <strong id="hero-scene-name">星港夜航</strong>
+              <span id="hero-scene-desc">把城市的灯，装进夜里</span>
+            </div>
+            <div class="hero-dots" id="hero-dots" role="group" aria-label="动态壁纸预览切换"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <div class="stats">
-    <div class="stat"><b>3 条线</b><span>设计 · 文案 · 自动化</span></div>
-    <div class="stat"><b>4K</b><span>动态壁纸 · 原创制作</span></div>
-    <div class="stat"><b>1–3 天</b><span>多数小单交付周期</span></div>
-    <div class="stat"><b>2 次</b><span>报价内含修改次数</span></div>
+    <div class="stat"><b data-count="3" data-suffix=" 条线">3 条线</b><span>设计 · 文案 · 自动化</span></div>
+    <div class="stat"><b data-count="4" data-suffix="K">4K</b><span>动态壁纸 · 原创制作</span></div>
+    <div class="stat"><b data-prefix="1–" data-count="3" data-suffix=" 天">1–3 天</b><span>多数小单交付周期</span></div>
+    <div class="stat"><b data-count="2" data-suffix=" 次">2 次</b><span>报价内含修改次数</span></div>
   </div>
 
   <section id="services">
@@ -673,5 +730,6 @@
   })();
 </script>
 <script src="interact.js"></script>
+<script src="hero.js"></script>
 </body>
 </html>
