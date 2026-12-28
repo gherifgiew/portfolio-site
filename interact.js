@@ -194,6 +194,66 @@
     }, { passive: true });
   }
 
+  /* ---------- 联系方式二级界面 ---------- */
+  var contactModal = $('#contact-modal');
+  var contactLastFocus = null;
+  function syncContactMail() {
+    var mail = $('#cm-mail');
+    if (!mail) return;
+    if (P.email) {
+      mail.href = 'mailto:' + P.email + '?subject=' + encodeURIComponent('接单咨询 · ' + (P.name || '作品集'));
+      mail.hidden = false;
+    } else mail.hidden = true;
+  }
+  function openContact() {
+    if (!contactModal) return;
+    contactLastFocus = document.activeElement;
+    syncContactMail();
+    contactModal.classList.add('open');
+    contactModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('noscroll');
+    var panel = $('.modal-panel', contactModal);
+    if (panel) {
+      panel.scrollTop = 0;
+      try { panel.focus({ preventScroll: true }); } catch (e) { panel.focus(); }
+    }
+  }
+  function closeContact() {
+    if (!contactModal || !contactModal.classList.contains('open')) return;
+    contactModal.classList.remove('open');
+    contactModal.setAttribute('aria-hidden', 'true');
+    var otherOpen = (lightbox && lightbox.classList.contains('open')) || (modal && modal.classList.contains('open'));
+    if (!otherOpen) document.body.classList.remove('noscroll');
+    if (contactLastFocus && document.contains(contactLastFocus)) {
+      try { contactLastFocus.focus({ preventScroll: true }); } catch (e) { contactLastFocus.focus(); }
+    }
+  }
+  $$('[data-open-contact]').forEach(function (el) { el.addEventListener('click', openContact); });
+  if (contactModal) {
+    $$('[data-cm-close]', contactModal).forEach(function (b) { b.addEventListener('click', closeContact); });
+    var cmMsg = $('#cm-msg');
+    if (cmMsg) cmMsg.addEventListener('click', function () {
+      closeContact();
+      scrollToEl($('#message'), 'start');
+      var nameEl = $('#m-name');
+      if (nameEl) setTimeout(function () { try { nameEl.focus({ preventScroll: true }); } catch (e) {} }, 380);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!contactModal.classList.contains('open')) return;
+      if (e.key === 'Escape') { closeContact(); return; }
+      if (e.key === 'Tab') {
+        var f = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', contactModal).filter(function (el) {
+          return !el.disabled && !el.hidden && el.offsetParent !== null;
+        });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || document.activeElement === $('.modal-panel', contactModal)) { e.preventDefault(); last.focus(); }
+        } else if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
   /* ---------- 键盘 / 焦点 ---------- */
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
