@@ -19,3 +19,5 @@ git push
 ```
 
 推送后 GitHub Pages 一般 30–90 秒内自动重新部署。
+
+> 如果 `git push` 报 `non-fast-forward` 或 `Connection reset`：说明本机历史和远端没对齐（2026-12-28 的资料修改是走 GitHub API 提交的）。先执行 `git fetch origin main && git reset --hard origin/main`，本地文件会和线上保持一致，然后再改再推送。
