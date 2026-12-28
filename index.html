@@ -366,6 +366,7 @@
 <script>
   (function () {
     var P = window.PROFILE || {};
+    if (P.name) document.title = P.name + ' · 作品集与接单主页';
     document.querySelectorAll('[data-profile]').forEach(function (el) {
       var k = el.getAttribute('data-profile');
       if (P[k]) {
