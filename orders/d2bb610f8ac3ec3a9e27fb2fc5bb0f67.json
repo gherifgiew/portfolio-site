@@ -1,9 +1,0 @@
-{
-  "v": 1,
-  "id": "d2bb610f8ac3ec3a9e27fb2fc5bb0f67",
-  "status": "declined",
-  "title": "这是一条自动化测试订单，已自动忽略",
-  "message": "E2E 表单测试：感谢测试，此单为系统自检，无需处理。",
-  "updated": "2026-12-28T14:40:41.459Z",
-  "files": []
-}
