@@ -172,15 +172,41 @@
   .contact { text-align: center; padding-bottom: 80px; }
   .contact h2 { font-size: clamp(28px, 4vw, 40px); }
   .contact > p.sub { color: var(--muted); }
-  .ways { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 28px 0 8px; text-align: left; }
-  .way { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-  .way .label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
-  .way .val { font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
-  .way .val.placeholder { color: var(--accent-2); }
-  .way .copy { align-self: flex-start; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
-  .way .copy:hover { color: var(--text); border-color: var(--accent); }
-  @media (max-width: 900px) { .ways { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 480px) { .ways { grid-template-columns: 1fr; } }
+  .contact-hub { max-width: 640px; margin: 30px auto 0; }
+  .contact-entry { width: 100%; display: flex; align-items: center; gap: 16px; text-align: left; padding: 20px 22px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(126,224,193,.12), rgba(255,184,107,.07)); color: var(--text); cursor: pointer; box-shadow: 0 16px 44px rgba(0,0,0,.28); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .contact-entry:hover { transform: translateY(-3px); border-color: rgba(126,224,193,.55); box-shadow: 0 22px 54px rgba(0,0,0,.38); }
+  .contact-entry:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .ce-ico { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: rgba(126,224,193,.14); border: 1px solid rgba(126,224,193,.25); }
+  .ce-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .ce-main strong { font-size: 18px; letter-spacing: .01em; }
+  .ce-main span { font-size: 13px; color: var(--muted); }
+  .ce-go { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 14px; }
+  .contact-hub .hours { margin-top: 14px; }
+  .contact-alt { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+  .contact-alt a { color: var(--accent); font-weight: 700; }
+  @media (max-width: 520px) { .contact-entry { padding: 16px; gap: 12px; } .ce-ico { width: 44px; height: 44px; font-size: 22px; border-radius: 13px; } .ce-main strong { font-size: 16px; } .ce-go { padding: 8px 12px; font-size: 13px; } }
+  /* 联系方式二级界面（弹层） */
+  .cm-panel { width: min(620px, 100%); }
+  .cm-eyebrow { margin: 0 0 6px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  .cm-title { margin: 0 0 8px; font-size: 24px; line-height: 1.25; }
+  .cm-sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .cm-ways { display: flex; flex-direction: column; gap: 10px; }
+  .cm-way { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.025); transition: border-color .18s ease, transform .18s ease; }
+  .cm-way:hover { border-color: rgba(126,224,193,.45); transform: translateX(2px); }
+  .cm-ico { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: rgba(126,224,193,.1); }
+  .cm-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .cm-label { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+  .cm-label em { font-style: normal; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: rgba(126,224,193,.16); color: var(--accent); font-size: 11px; }
+  .cm-val { font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
+  .cm-val.placeholder { color: var(--accent-2); }
+  .cm-actions { flex: none; display: flex; gap: 8px; align-items: center; }
+  .cm-actions .btn { padding: 8px 14px; font-size: 13px; }
+  .cm-actions .btn.mail { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  .cm-hours { margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; background: rgba(255,184,107,.07); border: 1px solid rgba(255,184,107,.18); font-size: 13px; color: var(--muted); text-align: left; }
+  .cm-foot { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .cm-foot .btn { padding: 10px 18px; font-size: 14px; }
+  .cm-foot-note { color: var(--muted); font-size: 12.5px; text-align: left; }
+  @media (max-width: 480px) { .cm-way { flex-wrap: wrap; } .cm-info { flex-basis: calc(100% - 60px); } .cm-actions { width: 100%; justify-content: flex-end; } }
   .hours { color: var(--muted); font-size: 13px; margin-top: 16px; }
 
   /* ---------- band & footer ---------- */
@@ -355,7 +381,7 @@
       <div class="hero-actions">
         <a class="btn primary" href="#services">看看能做什么 <span class="arr" aria-hidden="true">↓</span></a>
         <a class="btn" href="#quote">🧮 在线询价</a>
-        <a class="btn" href="#contact">微信 / 闲鱼联系</a>
+        <button class="btn" type="button" data-open-contact aria-haspopup="dialog" aria-controls="contact-modal">💬 联系水豚</button>
       </div>
       <p class="note">* 本页作品为个人练习与示例，客户案例和真实评价在交付后陆续补充。</p>
     </div>
@@ -550,7 +576,7 @@
         <h3>不确定要做什么？先聊聊不收费。</h3>
         <p>把需求发我，我帮你判断值不值得做、大概多少预算、多久能交付。</p>
       </div>
-      <a class="btn primary" href="#contact">联系我 →</a>
+      <button class="btn primary" type="button" data-open-contact aria-haspopup="dialog" aria-controls="contact-modal">联系我 →</button>
     </div>
   </section>
 
@@ -605,29 +631,18 @@
     <p class="eyebrow" style="text-align:center">Contact</p>
     <h2>有想法？直接找我。</h2>
     <p class="sub">不用客套，直接说需求就行——我会给你方案、报价和交付时间。</p>
-    <div class="ways">
-      <div class="way">
-        <span class="label">💬 微信</span>
-        <span class="val" data-profile="wechat" data-copy-src="wechat">【你的微信号】</span>
-        <button class="copy" type="button" data-copy="wechat">复制</button>
-      </div>
-      <div class="way">
-        <span class="label">🐟 闲鱼</span>
-        <span class="val" data-profile="xianyu" data-copy-src="xianyu">【闲鱼账号名】</span>
-        <button class="copy" type="button" data-copy="xianyu">复制</button>
-      </div>
-      <div class="way">
-        <span class="label">📕 小红书</span>
-        <span class="val" data-profile="xiaohongshu" data-copy-src="xiaohongshu">【小红书账号名】</span>
-        <button class="copy" type="button" data-copy="xiaohongshu">复制</button>
-      </div>
-      <div class="way">
-        <span class="label">✉️ 邮箱</span>
-        <span class="val" data-profile="email" data-copy-src="email">【你的邮箱】</span>
-        <button class="copy" type="button" data-copy="email">复制</button>
-      </div>
+    <div class="contact-hub">
+      <button class="contact-entry" type="button" id="open-contact" data-open-contact aria-haspopup="dialog" aria-controls="contact-modal">
+        <span class="ce-ico" aria-hidden="true">💬</span>
+        <span class="ce-main">
+          <strong>联系水豚 · 全部渠道都在这里</strong>
+          <span>微信 · 闲鱼 · 小红书 · 邮箱，点开挑一个顺手的</span>
+        </span>
+        <span class="ce-go" aria-hidden="true">打开 →</span>
+      </button>
+      <p class="hours">接单时间：<span data-profile="hours">工作日 12:00–14:00 / 20:00–23:00，周末全天</span></p>
+      <p class="contact-alt">不想加好友也行，<a href="#message">直接填一条需求单 →</a></p>
     </div>
-    <p class="hours">接单时间：<span data-profile="hours">工作日 12:00–14:00 / 20:00–23:00，周末全天</span></p>
   </section>
 
 </main>
@@ -671,6 +686,58 @@
   <button class="lb-btn lb-close" type="button" id="lb-close" aria-label="关闭大图">×</button>
   <button class="lb-btn lb-prev" type="button" id="lb-prev" aria-label="上一张">‹</button>
   <button class="lb-btn lb-next" type="button" id="lb-next" aria-label="下一张">›</button>
+</div>
+
+<div class="overlay" id="contact-modal" aria-hidden="true">
+  <div class="scrim" data-cm-close></div>
+  <div class="modal-panel cm-panel" role="dialog" aria-modal="true" aria-labelledby="cm-title" tabindex="-1">
+    <button class="modal-x" type="button" data-cm-close aria-label="关闭联系方式">×</button>
+    <p class="cm-eyebrow">Contact · 联系水豚</p>
+    <h3 class="cm-title" id="cm-title">四个渠道，选一个顺手的</h3>
+    <p class="cm-sub">不用客套，直接说需求就行——我会给你方案、报价和交付时间。</p>
+    <div class="cm-ways">
+      <div class="cm-way">
+        <span class="cm-ico" aria-hidden="true">💬</span>
+        <div class="cm-info">
+          <span class="cm-label">微信 <em>回复最快</em></span>
+          <span class="cm-val" data-profile="wechat" data-copy-src="wechat">【你的微信号】</span>
+        </div>
+        <div class="cm-actions"><button class="btn" type="button" data-copy="wechat">复制</button></div>
+      </div>
+      <div class="cm-way">
+        <span class="cm-ico" aria-hidden="true">🐟</span>
+        <div class="cm-info">
+          <span class="cm-label">闲鱼 <em>平台担保交易</em></span>
+          <span class="cm-val" data-profile="xianyu" data-copy-src="xianyu">【闲鱼账号名】</span>
+        </div>
+        <div class="cm-actions"><button class="btn" type="button" data-copy="xianyu">复制</button></div>
+      </div>
+      <div class="cm-way">
+        <span class="cm-ico" aria-hidden="true">📕</span>
+        <div class="cm-info">
+          <span class="cm-label">小红书 <em>看作品日常</em></span>
+          <span class="cm-val" data-profile="xiaohongshu" data-copy-src="xiaohongshu">【小红书账号名】</span>
+        </div>
+        <div class="cm-actions"><button class="btn" type="button" data-copy="xiaohongshu">复制</button></div>
+      </div>
+      <div class="cm-way">
+        <span class="cm-ico" aria-hidden="true">✉️</span>
+        <div class="cm-info">
+          <span class="cm-label">邮箱 <em>适合发大附件</em></span>
+          <span class="cm-val" data-profile="email" data-copy-src="email">【你的邮箱】</span>
+        </div>
+        <div class="cm-actions">
+          <a class="btn mail" id="cm-mail" href="#" hidden>写邮件</a>
+          <button class="btn" type="button" data-copy="email">复制</button>
+        </div>
+      </div>
+    </div>
+    <div class="cm-hours">🕐 接单时间：<span data-profile="hours">工作日 12:00–14:00 / 20:00–23:00，周末全天</span></div>
+    <div class="cm-foot">
+      <span class="cm-foot-note">不想加好友？也可以直接填一条需求单。</span>
+      <button class="btn primary" type="button" id="cm-msg">去填需求单 →</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
