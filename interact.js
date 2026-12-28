@@ -420,6 +420,7 @@
   if (mSvc && CATALOG.length) mSvc.innerHTML = '<option value="">还没想好 / 随便聊聊</option>' + serviceOptions(false);
 
   var lastPayload = null;
+  var lastOrder = null;
   function collectPayload() {
     return {
       '称呼': mName ? mName.value.trim() : '',
@@ -435,12 +436,18 @@
   function makeSummary(p) {
     return '【接单咨询 · ' + (P.name || '作品集') + '】\n称呼：' + p['称呼'] + '\n联系方式：' + p['联系方式'] + '\n想聊的方向：' + p['咨询方向'] + '\n预算：' + p['预算'] + '\n需求说明：\n' + p['需求说明'];
   }
-  function showDone() {
+  function showDone(orderId) {
     if (!form || !msgDone) return;
     form.hidden = true;
     msgDone.hidden = false;
     if (msgFallback) msgFallback.hidden = true;
     if (mStatus) { mStatus.textContent = ''; mStatus.className = 'mf-status'; }
+    var idEl = $('#done-id'), track = $('#m-track');
+    if (idEl) idEl.textContent = orderId || '';
+    if (track) {
+      if (orderId) { track.href = 'order.html?id=' + encodeURIComponent(orderId); track.hidden = false; }
+      else track.hidden = true;
+    }
     scrollToEl(msgDone, 'center');
   }
   function showFallback(msg) {
@@ -481,6 +488,45 @@
   });
   if (mDesc) mDesc.addEventListener('input', function () { if (mDesc.value.trim().length >= 5) mDesc.classList.remove('invalid'); });
 
+  /* ---------- 自动接单：浏览器端加密 + 投递订单箱 ---------- */
+  function bufToB64(buf) {
+    var b = new Uint8Array(buf), s = '';
+    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s);
+  }
+  function newOrderId() {
+    var a = new Uint8Array(16);
+    window.crypto.getRandomValues(a);
+    var h = '';
+    for (var i = 0; i < a.length; i++) h += ('0' + a[i].toString(16)).slice(-2);
+    return h;
+  }
+  function sealAndPublish(order) {
+    var box = P.orderBox, subtle = window.crypto.subtle, enc = new TextEncoder();
+    return subtle.importKey('jwk', box.publicKey, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']).then(function (pub) {
+      return subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']).then(function (ck) {
+        var iv = window.crypto.getRandomValues(new Uint8Array(12));
+        return subtle.exportKey('raw', ck).then(function (raw) {
+          return Promise.all([
+            subtle.encrypt({ name: 'AES-GCM', iv: iv }, ck, enc.encode(JSON.stringify(order))),
+            subtle.encrypt({ name: 'RSA-OAEP' }, pub, raw)
+          ]).then(function (r) {
+            var env = { v: 1, id: order.id, k: bufToB64(r[1]), iv: bufToB64(iv), ct: bufToB64(r[0]) };
+            var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+            var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+            return fetch(String(box.ntfy || 'https://ntfy.sh').replace(/\/+$/, '') + '/' + encodeURIComponent(box.topic), {
+              method: 'POST', body: JSON.stringify(env), signal: ctrl ? ctrl.signal : undefined
+            }).then(function (res) {
+              if (tm) clearTimeout(tm);
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return { id: order.id };
+            }, function (err) { if (tm) clearTimeout(tm); throw err; });
+          });
+        });
+      });
+    });
+  }
+
   if (form) {
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -494,6 +540,32 @@
         return;
       }
       lastPayload = collectPayload();
+      var box = (P && P.orderBox) ? P.orderBox : null;
+      if (box && box.topic && box.publicKey && window.crypto && window.crypto.subtle) {
+        var order = {
+          id: newOrderId(),
+          ts: Date.now(),
+          name: lastPayload['称呼'],
+          contact: lastPayload['联系方式'],
+          service: mSvc ? mSvc.value : '',
+          serviceLabel: lastPayload['咨询方向'],
+          budget: lastPayload['预算'],
+          desc: lastPayload['需求说明'],
+          page: location.href.split('#')[0]
+        };
+        if (mSubmit) { mSubmit.disabled = true; mSubmit.textContent = '发送中…'; }
+        if (mStatus) { mStatus.textContent = ''; mStatus.className = 'mf-status'; }
+        sealAndPublish(order).then(function (res) {
+          lastOrder = order;
+          showDone(res.id);
+        }).catch(function (err) {
+          var why = (err && err.name === 'AbortError') ? '网络超时' : (err && err.message ? err.message : '网络问题');
+          showFallback('需求单没发出去（' + why + '）——内容我都帮你留着了，可以直接复制后微信发我，或点“用邮件发送”。');
+        }).then(function () {
+          if (mSubmit) { mSubmit.disabled = false; mSubmit.textContent = '发送留言 →'; }
+        });
+        return;
+      }
       var endpoint = P.formEndpoint || '';
       if (!endpoint) {
         if (mStatus) { mStatus.textContent = ''; mStatus.className = 'mf-status'; }
