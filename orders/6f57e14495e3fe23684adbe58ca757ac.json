@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "id": "6f57e14495e3fe23684adbe58ca757ac",
+  "status": "working",
+  "title": "检测到订单，正在处理…",
+  "message": "E2E 自测：working 状态应显示在进度页。",
+  "updated": "2026-12-28T14:37:26.591Z",
+  "files": []
+}
